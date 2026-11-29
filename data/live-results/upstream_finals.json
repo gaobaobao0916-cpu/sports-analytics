@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-11-28T12:00:23.520643+00:00",
+  "generated_at_utc": "2026-11-29T00:03:30.302067+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -1926,6 +1926,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5078929",
       "response_sha256": "8f285014e2149a1ff3b88ac9dcc85af088d5096695531a07fca7c1c52873379c",
       "response_bytes": 267,
+      "note": null
+    },
+    "7m:5102846": {
+      "match_id": "7m:5102846",
+      "native_id": 5102846,
+      "state": 4,
+      "final": true,
+      "home_team": "Dynamo Dresden",
+      "away_team": "FC St. Pauli",
+      "kickoff_utc": "2026-11-28T12:00:00+00:00",
+      "final_home_score": 2,
+      "final_away_score": 1,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-11-29T00:03:25.244341+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5102846",
+      "response_sha256": "de02b4f4d77d40694ef637926429ab84b4b641401e504410797a9a69e5bd2e89",
+      "response_bytes": 264,
       "note": null
     }
   },
