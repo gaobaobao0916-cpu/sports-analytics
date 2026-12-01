@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-11-30T12:00:14.423631+00:00",
+  "generated_at_utc": "2026-12-01T12:00:07.679902+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -2430,6 +2430,60 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5021689",
       "response_sha256": "d558d3d4f476aa4c18a41a7ad7503c675f19348e18500970ddfefbe2bebbbb2a",
       "response_bytes": 312,
+      "note": null
+    },
+    "7m:5199241": {
+      "match_id": "7m:5199241",
+      "native_id": 5199241,
+      "state": 4,
+      "final": true,
+      "home_team": "Danubio F.C.",
+      "away_team": "CA Juventud de Las Piedras",
+      "kickoff_utc": "2026-11-30T23:30:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 3,
+      "half_time_home_score": 1,
+      "half_time_away_score": 2,
+      "fetched_at_utc": "2026-12-01T12:00:05.112424+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5199241",
+      "response_sha256": "779e9512922f740a0a18681b1875476acccdc314a29f4c3c9325b894e67948e5",
+      "response_bytes": 296,
+      "note": null
+    },
+    "7m:5184668": {
+      "match_id": "7m:5184668",
+      "native_id": 5184668,
+      "state": 4,
+      "final": true,
+      "home_team": "PWD Sports",
+      "away_team": "Dhaka Wanderers",
+      "kickoff_utc": "2026-12-01T08:30:00+00:00",
+      "final_home_score": 2,
+      "final_away_score": 2,
+      "half_time_home_score": 1,
+      "half_time_away_score": 2,
+      "fetched_at_utc": "2026-12-01T12:00:06.691500+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5184668",
+      "response_sha256": "512f517e4a161eaf199cfadb4bf65dd35ba976e9e6e925a1c871884bf7cdce11",
+      "response_bytes": 272,
+      "note": null
+    },
+    "7m:5197462": {
+      "match_id": "7m:5197462",
+      "native_id": 5197462,
+      "state": 4,
+      "final": true,
+      "home_team": "Karvan FK",
+      "away_team": "Zira FK",
+      "kickoff_utc": "2026-12-01T10:00:00+00:00",
+      "final_home_score": 0,
+      "final_away_score": 2,
+      "half_time_home_score": 0,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2026-12-01T12:00:07.184940+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5197462",
+      "response_sha256": "49b3ccf5a596c0fb1c8b351eee4da4c89bd7cf372338055ae5201673a9bab4fc",
+      "response_bytes": 253,
       "note": null
     }
   },
