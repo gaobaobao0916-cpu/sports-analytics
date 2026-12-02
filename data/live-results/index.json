@@ -6,12 +6,12 @@
     {
       "date": "2026-12-02",
       "file": "days/2026-12-02.json",
-      "push_total": 11,
-      "formal": 4,
-      "soft": 7,
-      "settled": 11,
-      "hit": 5,
-      "miss": 6,
+      "push_total": 7,
+      "formal": 2,
+      "soft": 5,
+      "settled": 7,
+      "hit": 3,
+      "miss": 4,
       "pending": 0,
       "review": 0,
       "abnormal": 0

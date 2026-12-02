@@ -39,6 +39,17 @@ SEVENM_HEADERS = {
     "Referer": "https://live.7msport.com/",
 }
 FINISHED_STATE = 4
+# 杯赛推送范围：只允许世界杯、德国杯、亚洲杯、欧洲杯，其余杯赛不进入推送与站点数据。
+CUP_MARKERS = ("cup", "杯", "coppa", "copa", "coupe", "pokal", "taca", "taça", "kupa", "beker")
+ALLOWED_CUP_KEYWORDS = ("world cup", "世界杯", "ger cup", "german cup", "germany cup",
+                        "dfb", "德国杯", "asian cup", "亚洲杯", "euro", "欧洲杯")
+
+
+def _cup_out_of_scope(league) -> bool:
+    name = str(league or "").strip().lower()
+    if not name or not any(marker in name for marker in CUP_MARKERS):
+        return False
+    return not any(keyword in name for keyword in ALLOWED_CUP_KEYWORDS)
 
 
 def _iso(value):
@@ -339,6 +350,8 @@ def main(argv=None):
     under_excluded = [r for r in records
                       if "UNDER" in str(r.get("signal_type") or "").upper()]
     records = [r for r in records if r not in under_excluded]
+    cup_excluded = [r for r in records if _cup_out_of_scope(r.get("league"))]
+    records = [r for r in records if r not in cup_excluded]
     earliest = {}
     for record in sorted(records, key=lambda r: r["push_sent_at_utc"]):
         earliest.setdefault(record["match_id"], record)
@@ -410,6 +423,7 @@ def main(argv=None):
         "archived_total": len(archives),
         "delivered_total": len(records),
         "under_excluded_total": len(under_excluded),
+        "cup_excluded_total": len(cup_excluded),
         "duplicate_excluded_total": duplicate_excluded,
         "unconfirmed_total": len(unconfirmed),
         "unconfirmed_archive_ids": unconfirmed,
