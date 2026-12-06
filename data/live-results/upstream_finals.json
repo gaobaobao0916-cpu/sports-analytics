@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-03T12:00:13.141057+00:00",
+  "generated_at_utc": "2026-12-06T00:18:40.010376+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -2862,6 +2862,42 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5200995",
       "response_sha256": "3ac47505f424288da354337ba0f7434719147e3aaba005aca58ed7ba506a6e34",
       "response_bytes": 331,
+      "note": null
+    },
+    "7m:5102858": {
+      "match_id": "7m:5102858",
+      "native_id": 5102858,
+      "state": 4,
+      "final": true,
+      "home_team": "FC Kaiserslautern",
+      "away_team": "SpVgg Greuther Furth",
+      "kickoff_utc": "2026-12-05T12:00:00+00:00",
+      "final_home_score": 3,
+      "final_away_score": 2,
+      "half_time_home_score": 1,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2026-12-06T00:18:36.678086+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5102858",
+      "response_sha256": "d919bd3d485f8abb100ad593c9c74a905c2dd40b1f5dc6c6a6d85134f732fb9d",
+      "response_bytes": 288,
+      "note": null
+    },
+    "7m:5102861": {
+      "match_id": "7m:5102861",
+      "native_id": 5102861,
+      "state": 4,
+      "final": true,
+      "home_team": "Karlsruher SC",
+      "away_team": "Holstein Kiel",
+      "kickoff_utc": "2026-12-05T12:00:00+00:00",
+      "final_home_score": 0,
+      "final_away_score": 1,
+      "half_time_home_score": 0,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2026-12-06T00:18:39.201347+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5102861",
+      "response_sha256": "687228012a26a3bfbf9386499fde1f74d5a726fcd204adc99884079f337820e5",
+      "response_bytes": 261,
       "note": null
     }
   },
