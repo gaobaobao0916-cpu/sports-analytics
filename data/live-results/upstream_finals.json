@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-07T07:52:59.811304+00:00",
+  "generated_at_utc": "2026-12-07T12:00:30.184053+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -3024,6 +3024,60 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5074280",
       "response_sha256": "563cf90a150bd3ca943a065d30d4dbe25348f0cf4dc47583024aab0aa39bdd6c",
       "response_bytes": 298,
+      "note": null
+    },
+    "7m:5174797": {
+      "match_id": "7m:5174797",
+      "native_id": 5174797,
+      "state": 4,
+      "final": true,
+      "home_team": "Yangon Royals",
+      "away_team": "ISPE FC",
+      "kickoff_utc": "2026-12-07T09:00:00+00:00",
+      "final_home_score": 3,
+      "final_away_score": 0,
+      "half_time_home_score": 2,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-07T12:00:09.431287+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5174797",
+      "response_sha256": "484f4524247827f3161191b3d5dacdaec2f81412f9f77195c63e1b5831448c0c",
+      "response_bytes": 253,
+      "note": null
+    },
+    "7m:5174796": {
+      "match_id": "7m:5174796",
+      "native_id": 5174796,
+      "state": 4,
+      "final": true,
+      "home_team": "Dagon FC",
+      "away_team": "Chinland",
+      "kickoff_utc": "2026-12-07T09:00:00+00:00",
+      "final_home_score": 2,
+      "final_away_score": 0,
+      "half_time_home_score": 1,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-07T12:00:27.119846+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5174796",
+      "response_sha256": "fd62cb91617d582af108fd81bdce01a2619773f5eae2080249bb79b6ba7d96f5",
+      "response_bytes": 244,
+      "note": null
+    },
+    "7m:5179845": {
+      "match_id": "7m:5179845",
+      "native_id": 5179845,
+      "state": 4,
+      "final": true,
+      "home_team": "Persiku Kudus",
+      "away_team": "Sumsel United",
+      "kickoff_utc": "2026-12-07T08:30:00+00:00",
+      "final_home_score": 0,
+      "final_away_score": 2,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-07T12:00:29.234638+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5179845",
+      "response_sha256": "f6d86a00d7543e94802b348687e8fb191793fa8d11792f454098551f2428e8a1",
+      "response_bytes": 252,
       "note": null
     }
   },
