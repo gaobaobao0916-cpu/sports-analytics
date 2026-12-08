@@ -1,17 +1,30 @@
 {
   "schema_version": "live-results-index-1",
   "timezone": "Asia/Shanghai",
-  "generated_at_utc": "2026-12-07T12:00:30.185062+00:00",
+  "generated_at_utc": "2026-12-08T00:00:16.202337+00:00",
   "days": [
+    {
+      "date": "2026-12-08",
+      "file": "days/2026-12-08.json",
+      "push_total": 12,
+      "formal": 4,
+      "soft": 8,
+      "settled": 12,
+      "hit": 9,
+      "miss": 3,
+      "pending": 0,
+      "review": 0,
+      "abnormal": 0
+    },
     {
       "date": "2026-12-07",
       "file": "days/2026-12-07.json",
-      "push_total": 3,
-      "formal": 1,
-      "soft": 2,
-      "settled": 3,
-      "hit": 3,
-      "miss": 0,
+      "push_total": 12,
+      "formal": 6,
+      "soft": 6,
+      "settled": 12,
+      "hit": 11,
+      "miss": 1,
       "pending": 0,
       "review": 0,
       "abnormal": 0
