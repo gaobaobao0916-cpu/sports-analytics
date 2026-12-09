@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-08T00:00:16.201334+00:00",
+  "generated_at_utc": "2026-12-09T12:00:18.155294+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -3456,6 +3456,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5072884",
       "response_sha256": "4bfbfeee4e5b505d070ba57d7dc84733c1363471661a5770bbd7e948ec9f229b",
       "response_bytes": 258,
+      "note": null
+    },
+    "7m:5163241": {
+      "match_id": "7m:5163241",
+      "native_id": 5163241,
+      "state": 4,
+      "final": true,
+      "home_team": "PSIM Yogyakarta",
+      "away_team": "PSS Sleman",
+      "kickoff_utc": "2026-12-09T08:30:00+00:00",
+      "final_home_score": 2,
+      "final_away_score": 1,
+      "half_time_home_score": 1,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-09T12:00:12.033922+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163241",
+      "response_sha256": "6f7b8c84527cc9e937d072f23b7fdb57545a87954ac37ce158a8913b58b8a9e1",
+      "response_bytes": 279,
       "note": null
     }
   },
