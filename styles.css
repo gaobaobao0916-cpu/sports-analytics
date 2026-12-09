@@ -857,6 +857,37 @@ h1 {
     font-weight: 700;
 }
 
+.oddspedia-attribution {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+}
+
+.oddspedia-attribution__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.oddspedia-attribution__link:hover .oddspedia-attribution__text,
+.oddspedia-attribution__link:focus-visible .oddspedia-attribution__text {
+    text-decoration: underline;
+}
+
+.oddspedia-attribution__logo {
+    display: block;
+    width: auto;
+    height: 16px;
+}
+
+.oddspedia-attribution__text {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 1100px) {
