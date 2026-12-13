@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
     <header class="site-header">
@@ -69,6 +69,19 @@
                     <div class="stat-label">待完场</div>
                 </article>
             </div>
+        </section>
+
+        <section class="section" aria-labelledby="scopeTitle">
+            <div class="section-heading">
+                <h2 id="scopeTitle">统计口径说明</h2>
+                <p class="section-note">页面数字按下列规则统计，少于实际推送条数属正常</p>
+            </div>
+            <ul class="scope-list">
+                <li><strong>杯赛范围</strong>：仅统计世界杯、德国杯、亚洲杯、欧洲杯；其他杯赛（如日本天皇杯 JE Cup、波兰杯 POL Cup）的推送不计入。</li>
+                <li><strong>同场去重</strong>：同一场比赛多次提醒只保留最早一条，其余按重复不计入。</li>
+                <li><strong>小球不计</strong>：小球（UNDER）提醒不纳入统计。</li>
+                <li><strong>实例</strong>：2026-12-09 实际推送 7 次（5 次大球、2 次上半场小球）。5 次大球去重后为 4 场，其中 3 场属非白名单杯赛被剔除，故页面仅显示 1 条。</li>
+            </ul>
         </section>
 
         <section class="section" aria-labelledby="toolsTitle">

@@ -230,6 +230,30 @@ h1 {
     text-align: right;
 }
 
+/* ---------- 统计口径说明 ---------- */
+
+.scope-list {
+    margin: 12px 0 0;
+    padding: 16px 19px 16px 34px;
+    list-style: disc;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.85;
+    text-align: left;
+}
+
+.scope-list li + li {
+    margin-top: 4px;
+}
+
+.scope-list strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
 /* ---------- 错误条 ---------- */
 
 .error-banner {
