@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-13T12:00:40.850182+00:00",
+  "generated_at_utc": "2026-12-14T00:00:07.397290+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -3997,6 +3997,24 @@
       "response_sha256": "7f68ef408aa522a764d9e57b5af24afb90dde7b91ec66b07d9975b66eea69d89",
       "response_bytes": 269,
       "note": null
+    },
+    "7m:5203788": {
+      "match_id": "7m:5203788",
+      "native_id": 5203788,
+      "state": 3,
+      "final": false,
+      "home_team": "Alianza Lima",
+      "away_team": "Universitario de Deportes",
+      "kickoff_utc": "2026-12-13T22:00:00+00:00",
+      "final_home_score": 0,
+      "final_away_score": 1,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-14T00:00:06.041965+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5203788",
+      "response_sha256": "d8307d4f6b1da85c9e1d2752ec0d091791267896e24d549802f0ef7276430a33",
+      "response_bytes": 305,
+      "note": "UPSTREAM_NOT_FINAL"
     }
   },
   "source": {
