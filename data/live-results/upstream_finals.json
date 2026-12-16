@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-14T12:00:14.455316+00:00",
+  "generated_at_utc": "2026-12-16T12:12:46.062928+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4050,6 +4050,42 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5203931",
       "response_sha256": "9594379cfa967ac1c0b5f5a35f08e87bfbe2438a9a1e8b51de11e95f6a84f7e4",
       "response_bytes": 297,
+      "note": null
+    },
+    "7m:5078981": {
+      "match_id": "7m:5078981",
+      "native_id": 5078981,
+      "state": 4,
+      "final": true,
+      "home_team": "Kashima Antlers",
+      "away_team": "FC Machida Zelvia",
+      "kickoff_utc": "2026-12-16T10:00:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 0,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-16T12:12:42.697071+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5078981",
+      "response_sha256": "db251a76a2052e8c57d7e48e259bbe64079bdcc6c4f0089e1a31ca92d5b49b1c",
+      "response_bytes": 265,
+      "note": null
+    },
+    "7m:5078979": {
+      "match_id": "7m:5078979",
+      "native_id": 5078979,
+      "state": 4,
+      "final": true,
+      "home_team": "Gamba Osaka",
+      "away_team": "Kashiwa Reysol",
+      "kickoff_utc": "2026-12-16T10:00:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 0,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-16T12:12:45.321538+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5078979",
+      "response_sha256": "d43f5195781a950560e6758e8d586a4f56e07fa7da85b70d1faa3f6a9fad9afd",
+      "response_bytes": 252,
       "note": null
     }
   },
