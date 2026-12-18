@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-16T12:12:46.062928+00:00",
+  "generated_at_utc": "2026-12-18T00:07:49.574688+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4086,6 +4086,42 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5078979",
       "response_sha256": "d43f5195781a950560e6758e8d586a4f56e07fa7da85b70d1faa3f6a9fad9afd",
       "response_bytes": 252,
+      "note": null
+    },
+    "7m:5163253": {
+      "match_id": "7m:5163253",
+      "native_id": 5163253,
+      "state": 4,
+      "final": true,
+      "home_team": "PSM Makassar",
+      "away_team": "Garudayaksa F.C.",
+      "kickoff_utc": "2026-12-17T08:30:00+00:00",
+      "final_home_score": 2,
+      "final_away_score": 3,
+      "half_time_home_score": 1,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-18T00:07:43.664290+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163253",
+      "response_sha256": "8238b5efeea479292a8ad50c1d8b935b20b5b72e4af4812e100e68679cf6a73a",
+      "response_bytes": 284,
+      "note": null
+    },
+    "7m:5174894": {
+      "match_id": "7m:5174894",
+      "native_id": 5174894,
+      "state": 4,
+      "final": true,
+      "home_team": "Cong An Ha Noi FC",
+      "away_team": "Hai Phong FC",
+      "kickoff_utc": "2026-12-17T12:15:00+00:00",
+      "final_home_score": 3,
+      "final_away_score": 1,
+      "half_time_home_score": 1,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-18T00:07:47.878641+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5174894",
+      "response_sha256": "c6e6a3f473ab292f23845ab8f51cb5d25c552ae67b147cd7299d6a1f05bb4b09",
+      "response_bytes": 267,
       "note": null
     }
   },
