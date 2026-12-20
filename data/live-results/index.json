@@ -1,17 +1,17 @@
 {
   "schema_version": "live-results-index-1",
   "timezone": "Asia/Shanghai",
-  "generated_at_utc": "2026-12-19T12:12:46.818926+00:00",
+  "generated_at_utc": "2026-12-20T01:10:31.932714+00:00",
   "days": [
     {
       "date": "2026-12-19",
       "file": "days/2026-12-19.json",
-      "push_total": 4,
-      "formal": 0,
-      "soft": 4,
-      "settled": 4,
-      "hit": 2,
-      "miss": 2,
+      "push_total": 8,
+      "formal": 1,
+      "soft": 7,
+      "settled": 8,
+      "hit": 4,
+      "miss": 4,
       "pending": 0,
       "review": 0,
       "abnormal": 0
