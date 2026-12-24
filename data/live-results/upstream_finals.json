@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-20T01:10:31.932714+00:00",
+  "generated_at_utc": "2026-12-24T09:39:06.215391+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4267,6 +4267,24 @@
       "response_sha256": "7baf96c476664264d65c2c70a2714c713d4f5caa8a39ef394887a1989a19ed7f",
       "response_bytes": 252,
       "note": null
+    },
+    "7m:5163270": {
+      "match_id": "7m:5163270",
+      "native_id": 5163270,
+      "state": 3,
+      "final": false,
+      "home_team": "Borneo F.C. Samarinda",
+      "away_team": "Arema F.C.",
+      "kickoff_utc": "2026-12-24T08:30:00+00:00",
+      "final_home_score": 0,
+      "final_away_score": 0,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-24T09:39:03.510711+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163270",
+      "response_sha256": "a55542105ddec598dfffdce17e9d6a251cc250c53703b6ec7dbd06e9217ac884",
+      "response_bytes": 290,
+      "note": "UPSTREAM_NOT_FINAL"
     }
   },
   "source": {
