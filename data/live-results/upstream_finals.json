@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-24T12:00:13.454257+00:00",
+  "generated_at_utc": "2026-12-25T00:40:23.219641+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4284,6 +4284,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163270",
       "response_sha256": "e602656ebf69bfe07320c3d39d2efac1b2bfecee09934d3869aa6cf19dd712ef",
       "response_bytes": 286,
+      "note": null
+    },
+    "7m:5130102": {
+      "match_id": "7m:5130102",
+      "native_id": 5130102,
+      "state": 4,
+      "final": true,
+      "home_team": "Pattani",
+      "away_team": "Chonburi FC",
+      "kickoff_utc": "2026-12-24T11:00:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 1,
+      "half_time_home_score": 0,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2026-12-25T00:40:20.534425+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5130102",
+      "response_sha256": "72998549d39fa189d5ff744cb8db71134782d10bc6c8a5bb865b984877f939d3",
+      "response_bytes": 253,
       "note": null
     }
   },
