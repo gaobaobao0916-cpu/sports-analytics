@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-27T00:14:15.088308+00:00",
+  "generated_at_utc": "2026-12-27T12:00:10.933725+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4518,6 +4518,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5090926",
       "response_sha256": "cb111dcee015f54623a28a5a9d74ef8a3eac6a4271c555c23e170fea5f9a37fb",
       "response_bytes": 279,
+      "note": null
+    },
+    "7m:5206797": {
+      "match_id": "7m:5206797",
+      "native_id": 5206797,
+      "state": 4,
+      "final": true,
+      "home_team": "C.S. Cartagines",
+      "away_team": "Liga Deportiva Alajuelense",
+      "kickoff_utc": "2026-12-27T02:00:00+00:00",
+      "final_home_score": 3,
+      "final_away_score": 0,
+      "half_time_home_score": 1,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-27T12:00:07.890865+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5206797",
+      "response_sha256": "3ba1ebed07e6adb98682e72d0231d1523c893eaf90b2d1953031b93c08d30798",
+      "response_bytes": 333,
       "note": null
     }
   },
