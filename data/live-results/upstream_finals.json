@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-28T00:00:10.526914+00:00",
+  "generated_at_utc": "2026-12-29T07:47:19.080870+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4644,6 +4644,42 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5136971",
       "response_sha256": "b6d77912eb46ed653d119d8146611d390236f93cd63141f03f4753ed4369e757",
       "response_bytes": 235,
+      "note": null
+    },
+    "7m:5125649": {
+      "match_id": "7m:5125649",
+      "native_id": 5125649,
+      "state": 4,
+      "final": true,
+      "home_team": "Sydney FC",
+      "away_team": "Macarthur FC",
+      "kickoff_utc": "2026-12-28T08:00:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 1,
+      "half_time_home_score": 0,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2026-12-29T07:47:15.637245+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5125649",
+      "response_sha256": "d29decde9e7fd672bad957f203e263b157f8de5ddc51a7616f174676a13983d4",
+      "response_bytes": 254,
+      "note": null
+    },
+    "7m:5163278": {
+      "match_id": "7m:5163278",
+      "native_id": 5163278,
+      "state": 4,
+      "final": true,
+      "home_team": "Arema F.C.",
+      "away_team": "Persita Tangerang",
+      "kickoff_utc": "2026-12-28T08:30:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 0,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2026-12-29T07:47:18.600113+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163278",
+      "response_sha256": "cb552cb947853acd37345415832a54bcc5d60606fab146bcda08b21db6c2713a",
+      "response_bytes": 278,
       "note": null
     }
   },
