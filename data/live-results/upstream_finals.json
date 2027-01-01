@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2026-12-29T07:47:19.080870+00:00",
+  "generated_at_utc": "2027-01-01T12:00:09.788973+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4680,6 +4680,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5163278",
       "response_sha256": "cb552cb947853acd37345415832a54bcc5d60606fab146bcda08b21db6c2713a",
       "response_bytes": 278,
+      "note": null
+    },
+    "7m:5125655": {
+      "match_id": "7m:5125655",
+      "native_id": 5125655,
+      "state": 4,
+      "final": true,
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Macarthur FC",
+      "kickoff_utc": "2027-01-01T08:00:00+00:00",
+      "final_home_score": 3,
+      "final_away_score": 1,
+      "half_time_home_score": 2,
+      "half_time_away_score": 1,
+      "fetched_at_utc": "2027-01-01T12:00:06.067303+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5125655",
+      "response_sha256": "267ddc595bdf982ee1e7ab4dff51334b9b62e1beb245ff178a90bcc50b53e1c6",
+      "response_bytes": 286,
       "note": null
     }
   },
