@@ -1,6 +1,6 @@
 {
   "schema_version": "live-results-upstream-1",
-  "generated_at_utc": "2027-01-01T12:00:09.788973+00:00",
+  "generated_at_utc": "2027-01-02T00:00:07.686558+00:00",
   "matches": {
     "7m:5006543": {
       "match_id": "7m:5006543",
@@ -4698,6 +4698,24 @@
       "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5125655",
       "response_sha256": "267ddc595bdf982ee1e7ab4dff51334b9b62e1beb245ff178a90bcc50b53e1c6",
       "response_bytes": 286,
+      "note": null
+    },
+    "7m:5090549": {
+      "match_id": "7m:5090549",
+      "native_id": 5090549,
+      "state": 4,
+      "final": true,
+      "home_team": "West Bromwich Albion F.C.",
+      "away_team": "Stoke City F.C.",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "final_home_score": 1,
+      "final_away_score": 0,
+      "half_time_home_score": 0,
+      "half_time_away_score": 0,
+      "fetched_at_utc": "2027-01-02T00:00:06.025817+00:00",
+      "source_url": "https://api-en-vpgl.7mdt.com/api/match/version/1_0/footballMatch/matchInfo?langNumber=3&platform=4&portType=1&sportType=1&matchId=5090549",
+      "response_sha256": "8037d167fbd8ca8756db380c5584c46417df16b2f9f60fcbe1cfd12c3fac2893",
+      "response_bytes": 291,
       "note": null
     }
   },
