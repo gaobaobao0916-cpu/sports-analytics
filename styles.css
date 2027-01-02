@@ -555,6 +555,14 @@ h1 {
     font-size: 13px;
 }
 
+.day-unconfirmed {
+    margin: 0;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 12.5px;
+}
+
 .day-error {
     display: flex;
     flex-wrap: wrap;

@@ -371,6 +371,39 @@ test('T14 过滤后的 summarize 与过滤集合一致', () => {
   assert.equal(summarize(hitRecords).push_total, 1);
 });
 
+test('T15 汇总区分入队推送数与确认送达数，不进确认数的记录不影响进球率分母', () => {
+  const hit = makeRecord({ push_id: 'ack-hit' });
+  const miss = makeRecord({
+    push_id: 'ack-miss',
+    push_home_score: 2,
+    push_away_score: 1,
+    final_home_score: 2,
+    final_away_score: 1,
+    goals_after_push: 0,
+  });
+
+  const summary = summarize([hit, miss], { archived_total: 6 });
+  assert.equal(summary.confirmed_total, 2);
+  assert.equal(summary.archived_total, 6);
+  assert.equal(summary.unconfirmed_total, 4);
+  assert.equal(summary.settled, 2);
+  assert.equal(summary.hit_rate_denominator, 2);
+  assert.equal(summary.hit_rate, 0.5);
+});
+
+test('T16 没有入队总数时退化为明细条数，且入队数小于明细数不出现负数', () => {
+  const record = makeRecord({ push_id: 'ack-single' });
+
+  const fallback = summarize([record]);
+  assert.equal(fallback.archived_total, 1);
+  assert.equal(fallback.unconfirmed_total, 0);
+
+  const inconsistent = summarize([record, makeRecord({ push_id: 'ack-other' })],
+    { archived_total: 1 });
+  assert.equal(inconsistent.archived_total, 2);
+  assert.equal(inconsistent.unconfirmed_total, 0);
+});
+
 test('搜索按比赛、联赛、北京日期匹配', () => {
   const record = makeRecord();
   assert.equal(matchesQuery(record, ''), true);

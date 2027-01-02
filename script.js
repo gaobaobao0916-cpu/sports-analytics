@@ -55,6 +55,7 @@ const elements = {
   lastSuccessAt: document.getElementById('lastSuccessAt'),
   loadedNote: document.getElementById('loadedNote'),
   statPushTotal: document.getElementById('statPushTotal'),
+  statPushNote: document.getElementById('statPushNote'),
   statFormal: document.getElementById('statFormal'),
   statSoft: document.getElementById('statSoft'),
   statHit: document.getElementById('statHit'),
@@ -151,9 +152,30 @@ function renderError() {
   elements.errorBanner.hidden = !(state.indexError || state.dayErrors.size > 0);
 }
 
+function numberOr(value, fallback) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+/** 当日已确认送达（进明细）的条数。 */
+function dayConfirmedTotal(day) {
+  return numberOr(day && day.push_total, 0);
+}
+
+/** 当日入队推送总条数（含未确认送达）；旧数据缺字段时退化为确认数。 */
+function dayArchivedTotal(day) {
+  const confirmed = dayConfirmedTotal(day);
+  return Math.max(numberOr(day && day.archived_total, confirmed), confirmed);
+}
+
+function dayUnconfirmedTotal(day) {
+  return Math.max(dayArchivedTotal(day) - dayConfirmedTotal(day), 0);
+}
+
 function summarizeIndexDays(days) {
   const summary = {
     push_total: 0,
+    archived_total: 0,
     formal: 0,
     soft: 0,
     settled: 0,
@@ -164,13 +186,17 @@ function summarizeIndexDays(days) {
     abnormal: 0,
   };
   for (const day of days) {
-    for (const key of Object.keys(summary)) {
-      summary[key] += Number(day[key]) || 0;
+    for (const key of ['formal', 'soft', 'settled', 'hit', 'miss', 'pending', 'review', 'abnormal']) {
+      summary[key] += numberOr(day[key], 0);
     }
+    summary.push_total += dayConfirmedTotal(day);
+    summary.archived_total += dayArchivedTotal(day);
   }
   const denominator = summary.hit + summary.miss;
   return {
     ...summary,
+    confirmed_total: summary.push_total,
+    unconfirmed_total: Math.max(summary.archived_total - summary.push_total, 0),
     hit_rate: denominator ? Math.round((summary.hit / denominator) * 10000) / 10000 : null,
     hit_rate_denominator: denominator,
   };
@@ -178,60 +204,72 @@ function summarizeIndexDays(days) {
 
 function renderStats() {
   if (!state.index || state.indexError) {
-    setStatText('—', '—', '—', '—', '—', '—');
+    setStatText('—', '—', '—', '—', '—', '—', '—');
     elements.loadedNote.textContent = '';
     return;
   }
 
   if (state.days.length === 0) {
-    setStatText('0', '0', '0', '0', '—', '0');
+    setStatText('0', '0', '0', '0', '—', '0', '0');
     elements.loadedNote.textContent = '暂无归档数据';
     return;
   }
 
   const filterActive = isFilterActive();
   if (filterActive && state.loaded.size === 0) {
-    setStatText('—', '—', '—', '—', '—', '—');
+    setStatText('—', '—', '—', '—', '—', '—', '—');
     elements.loadedNote.textContent = '正在加载归档数据…';
     return;
   }
 
+  const indexSummary = summarizeIndexDays(state.days);
   const useIndexTotals = !filterActive && state.loaded.size < state.days.length;
   const loadedRecords = useIndexTotals ? [] : getLoadedRecords();
   const filteredRecords = useIndexTotals ? [] : loadedRecords.filter(recordMatches);
-  const summary = useIndexTotals ? summarizeIndexDays(state.days) : summarize(filteredRecords);
+  let summary;
+  if (useIndexTotals) {
+    summary = indexSummary;
+  } else if (filterActive) {
+    summary = summarize(filteredRecords);
+  } else {
+    summary = summarize(filteredRecords, { archived_total: indexSummary.archived_total });
+  }
 
   setStatText(
-    String(summary.push_total),
+    String(summary.archived_total),
     String(summary.formal),
     String(summary.soft),
     String(summary.hit),
     summary.hit_rate_denominator ? `${(summary.hit_rate * 100).toFixed(1)}%` : '—',
-    String(summary.pending)
+    String(summary.pending),
+    `已确认送达 ${summary.push_total} 条`
   );
 
-  const totalPush = state.days.reduce((sum, day) => sum + (Number(day.push_total) || 0), 0);
+  const totalPush = state.days.reduce((sum, day) => sum + dayConfirmedTotal(day), 0);
+  const totalArchived = indexSummary.archived_total;
 
   if (useIndexTotals) {
-    let note = `共 ${state.days.length} 天 · ${summary.push_total} 条记录`;
+    let note = `共 ${state.days.length} 天 · ${totalArchived} 条推送 · 已确认送达 ${indexSummary.push_total} 条`;
     note += state.loaded.size === 0 ? ' · 正在加载最新日期明细…' : ` · 已加载 ${state.loaded.size} 天明细`;
     elements.loadedNote.textContent = note;
     return;
   }
 
-  let note = `已加载 ${state.loaded.size} / ${state.days.length} 天 · ${loadedRecords.length} / ${totalPush} 条记录`;
+  let note = `已加载 ${state.loaded.size} / ${state.days.length} 天 · 已确认 ${loadedRecords.length} / ${totalPush} 条记录`;
+  if (indexSummary.unconfirmed_total > 0) note += ` · 待确认送达 ${indexSummary.unconfirmed_total} 条`;
   if (filterActive) note += ` · 当前匹配 ${filteredRecords.length} 条`;
   if (state.bulkLoading) note += ' · 正在加载其余日期…';
   elements.loadedNote.textContent = note;
 }
 
-function setStatText(pushTotal, formal, soft, hit, hitRate, pending) {
+function setStatText(pushTotal, formal, soft, hit, hitRate, pending, pushNote) {
   elements.statPushTotal.textContent = pushTotal;
   elements.statFormal.textContent = formal;
   elements.statSoft.textContent = soft;
   elements.statHit.textContent = hit;
   elements.statHitRate.textContent = hitRate;
   elements.statPending.textContent = pending;
+  elements.statPushNote.textContent = pushNote;
 }
 
 function buildArchive() {
@@ -244,7 +282,9 @@ function buildArchive() {
     card.dataset.date = day.date;
 
     const bodyId = `day-body-${day.date}`;
-    const pushTotal = Number(day.push_total) || 0;
+    const pushTotal = dayConfirmedTotal(day);
+    const archivedTotal = dayArchivedTotal(day);
+    const unconfirmed = dayUnconfirmedTotal(day);
     const formal = Number(day.formal) || 0;
     const soft = Number(day.soft) || 0;
     const settled = Number(day.settled) || 0;
@@ -257,7 +297,8 @@ function buildArchive() {
           <span class="day-weekday">${escapeHtml(weekday)}</span>
         </span>
         <span class="day-metrics">
-          <span class="day-metric"><b>${pushTotal}</b> 推送</span>
+          <span class="day-metric"><b>${archivedTotal}</b> 推送</span>
+          ${unconfirmed > 0 ? `<span class="day-metric">已确认送达 <b>${pushTotal}</b></span>` : ''}
           <span class="day-metric"><i class="dot dot-formal" aria-hidden="true"></i>强提醒 <b>${formal}</b></span>
           <span class="day-metric"><i class="dot dot-soft" aria-hidden="true"></i>软提醒 <b>${soft}</b></span>
           <span class="day-metric">已完场 <b>${settled}</b>/${pushTotal}</span>
@@ -309,7 +350,7 @@ function renderArchive() {
 
     let visible = true;
     if (records) {
-      if (records.length === 0 && !filterActive) visible = false;
+      if (records.length === 0 && !filterActive && dayArchivedTotal(day) === 0) visible = false;
       if (filterActive && !records.some(recordMatches)) visible = false;
     }
 
@@ -347,7 +388,10 @@ function renderArchive() {
 
     const rows = records.filter(recordMatches);
     if (rows.length === 0) {
-      entry.body.innerHTML = '<div class="day-empty">当前筛选条件下没有记录</div>';
+      const note = filterActive ? '' : unconfirmedNoteHTML(day);
+      entry.body.innerHTML = note
+        ? `${note}<div class="day-empty">该日推送都还没收到客户端回执，暂无明细</div>`
+        : '<div class="day-empty">当前筛选条件下没有记录</div>';
       continue;
     }
 
@@ -359,6 +403,12 @@ function renderArchive() {
   } else {
     showEmpty(false, '');
   }
+}
+
+function unconfirmedNoteHTML(day) {
+  const unconfirmed = dayUnconfirmedTotal(day);
+  if (unconfirmed === 0) return '';
+  return `<p class="day-unconfirmed">当日另有 ${unconfirmed} 条推送未收到客户端回执，未列入下方明细，也不计入进球率。</p>`;
 }
 
 function tableHTML(day, records) {
@@ -376,6 +426,7 @@ function tableHTML(day, records) {
         <tbody>${body}</tbody>
       </table>
     </div>
+    ${unconfirmedNoteHTML(day)}
   `;
 }
 
@@ -541,7 +592,8 @@ async function init() {
           isValidDateString(day.date) &&
           typeof day.file === 'string' &&
           day.file.startsWith('days/') &&
-          Number(day.push_total) > 0
+          // 只有未确认送达推送的日期也要保留，否则「推了却统计不到」。
+          dayArchivedTotal(day) > 0
       )
       .sort((a, b) => b.date.localeCompare(a.date));
 

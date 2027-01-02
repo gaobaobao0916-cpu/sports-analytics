@@ -270,7 +270,13 @@ export function dedupeByPushId(records) {
   return unique;
 }
 
-export function summarize(records) {
+/**
+ * 汇总一组推送记录。
+ * records 只包含「已确认送达」的明细，因此 push_total / 命中率口径保持不变；
+ * totals.archived_total 传入当日范围内全部入队推送数（含未确认送达），
+ * 用来把「推了多少条」和「确认送达多少条」分开显示。
+ */
+export function summarize(records, totals) {
   const list = dedupeByPushId(records);
   let formal = 0;
   let soft = 0;
@@ -292,8 +298,14 @@ export function summarize(records) {
   }
 
   const denominator = hit + miss;
+  const archived = isFiniteNumber(totals && totals.archived_total)
+    ? Math.max(totals.archived_total, list.length)
+    : list.length;
   return {
     push_total: list.length,
+    confirmed_total: list.length,
+    archived_total: archived,
+    unconfirmed_total: archived - list.length,
     formal,
     soft,
     settled: denominator,

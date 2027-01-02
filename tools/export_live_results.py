@@ -341,22 +341,44 @@ def main(argv=None):
 
     started = datetime.now(timezone.utc)
     delivered, archives, halftime = load(Path(args.db))
-    records = [build_record(row, halftime) for row in archives if row["archive_id"] in delivered]
-    unconfirmed = [row["archive_id"] for row in archives if row["archive_id"] not in delivered]
-    records = [r for r in records
-               if _local(r["push_sent_at_utc"]).date().isoformat() >= (args.since or "0000-00-00")]
+    since = args.since or "0000-00-00"
 
-    # 统计口径：小球不统计；同一场比赛只保留最早触发的那一次提醒。
-    under_excluded = [r for r in records
-                      if "UNDER" in str(r.get("signal_type") or "").upper()]
-    records = [r for r in records if r not in under_excluded]
-    cup_excluded = [r for r in records if _cup_out_of_scope(r.get("league"))]
-    records = [r for r in records if r not in cup_excluded]
-    earliest = {}
-    for record in sorted(records, key=lambda r: r["push_sent_at_utc"]):
-        earliest.setdefault(record["match_id"], record)
-    duplicate_excluded = len(records) - len(earliest)
-    records = list(earliest.values())
+    # 统计口径：每条归档都建记录，但只有「后端入队 + 客户端回执」齐全的才算确认送达明细。
+    # 未确认送达的只用来算 archived_total，不进明细、不进上游核验、不进进球率分母。
+    all_records = []
+    for row in archives:
+        record = build_record(row, halftime)
+        record["send_status"] = "DELIVERED" if row["archive_id"] in delivered else "QUEUED_ONLY"
+        all_records.append(record)
+    unconfirmed = [r["push_id"] for r in all_records if r["send_status"] == "QUEUED_ONLY"]
+
+    def in_since(items):
+        return [r for r in items
+                if _local(r["push_sent_at_utc"]).date().isoformat() >= since]
+
+    def in_scope(items):
+        """剔除小球与范围外杯赛，返回 (保留项, 小球数, 杯赛数)。"""
+        kept = [r for r in items if "UNDER" not in str(r.get("signal_type") or "").upper()]
+        scoped = [r for r in kept if not _cup_out_of_scope(r.get("league"))]
+        return scoped, len(items) - len(kept), len(kept) - len(scoped)
+
+    def earliest_by_match(items):
+        """同一场比赛只保留最早触发的那一次提醒。"""
+        earliest = {}
+        for record in sorted(items, key=lambda r: r["push_sent_at_utc"]):
+            earliest.setdefault(record["match_id"], record)
+        return list(earliest.values()), len(items) - len(earliest)
+
+    records, under_excluded_total, cup_excluded_total = in_scope(
+        in_since([r for r in all_records if r["send_status"] == "DELIVERED"]))
+    records, duplicate_excluded = earliest_by_match(records)
+
+    # 未确认送达：同一场比赛若已有确认记录，就不再重复计数。
+    queued_only, queued_under_total, queued_cup_total = in_scope(
+        in_since([r for r in all_records if r["send_status"] == "QUEUED_ONLY"]))
+    confirmed_matches = {r["match_id"] for r in records}
+    queued_only = [r for r in queued_only if r["match_id"] not in confirmed_matches]
+    queued_only, queued_duplicate = earliest_by_match(queued_only)
 
     out = Path(args.out)
     cache_path = out / "upstream_finals.json"
@@ -387,14 +409,22 @@ def main(argv=None):
     by_day = {}
     for record in records:
         by_day.setdefault(_local(record["push_sent_at_utc"]).date().isoformat(), []).append(record)
+    queued_by_day = {}
+    for record in queued_only:
+        queued_by_day.setdefault(_local(record["push_sent_at_utc"]).date().isoformat(), []).append(record)
     if args.date:
         by_day = {k: v for k, v in by_day.items() if k == args.date}
+        queued_by_day = {k: v for k, v in queued_by_day.items() if k == args.date}
 
     written, summaries = [], []
     now = datetime.now(timezone.utc).isoformat()
-    for date in sorted(by_day, reverse=True):
-        day_records = sorted(by_day[date], key=lambda r: r["push_sent_at_utc"], reverse=True)
+    for date in sorted(set(by_day) | set(queued_by_day), reverse=True):
+        day_records = sorted(by_day.get(date, []), key=lambda r: r["push_sent_at_utc"], reverse=True)
+        day_queued = queued_by_day.get(date, [])
         summary = summarize(day_records)
+        summary["confirmed_total"] = len(day_records)
+        summary["unconfirmed_total"] = len(day_queued)
+        summary["archived_total"] = len(day_records) + len(day_queued)
         payload = {"schema_version": DAY_SCHEMA, "date": date, "timezone": TZ_NAME,
                    "generated_at_utc": now, "summary": summary, "records": day_records}
         if args.dry_run:
@@ -404,7 +434,8 @@ def main(argv=None):
         if changed:
             written.append(f"days/{date}.json")
         summaries.append({"date": date, "file": f"days/{date}.json", **{k: summary[k] for k in (
-            "push_total", "formal", "soft", "settled", "hit", "miss", "pending", "review", "abnormal")}})
+            "push_total", "archived_total", "unconfirmed_total",
+            "formal", "soft", "settled", "hit", "miss", "pending", "review", "abnormal")}})
 
     index = {"schema_version": INDEX_SCHEMA, "timezone": TZ_NAME, "generated_at_utc": now,
              "days": sorted(summaries, key=lambda d: d["date"], reverse=True)}
@@ -422,12 +453,17 @@ def main(argv=None):
         "db": args.db, "out": str(out), "date_filter": args.date, "since": args.since,
         "archived_total": len(archives),
         "delivered_total": len(records),
-        "under_excluded_total": len(under_excluded),
-        "cup_excluded_total": len(cup_excluded),
+        "under_excluded_total": under_excluded_total,
+        "queued_under_excluded_total": queued_under_total,
+        "cup_excluded_total": cup_excluded_total,
+        "queued_cup_excluded_total": queued_cup_total,
         "duplicate_excluded_total": duplicate_excluded,
+        "queued_duplicate_excluded_total": queued_duplicate,
+        "queued_only_total": len(queued_only),
         "unconfirmed_total": len(unconfirmed),
         "unconfirmed_archive_ids": unconfirmed,
         "days": {d: len(v) for d, v in sorted(by_day.items())},
+        "queued_days": {d: len(v) for d, v in sorted(queued_by_day.items())},
         "files_written": written,
         "settled_total": upstream_hits,
         "result_status": {k: sum(1 for r in records if r["goal_result_status"] == k.upper())
