@@ -2,7 +2,7 @@
   "schema_version": "live-results-day-1",
   "date": "2026-12-08",
   "timezone": "Asia/Shanghai",
-  "generated_at_utc": "2026-12-08T00:00:16.202337+00:00",
+  "generated_at_utc": "2027-01-02T02:21:43.730755+00:00",
   "summary": {
     "push_total": 12,
     "formal": 4,
@@ -15,7 +15,10 @@
     "abnormal": 0,
     "goal_after_push_count": 9,
     "hit_rate": 0.75,
-    "hit_rate_denominator": 12
+    "hit_rate_denominator": 12,
+    "confirmed_total": 12,
+    "unconfirmed_total": 1,
+    "archived_total": 13
   },
   "records": [
     {
