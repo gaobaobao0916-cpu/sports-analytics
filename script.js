@@ -15,6 +15,7 @@ const LAST_SUCCESS_KEY = 'liveResultsLastSuccessAt';
 const TABLE_COLUMNS = [
   { label: '进球结果', className: 'col-result' },
   { label: '推送时间', className: 'col-time' },
+  { label: '送达', className: 'col-delivery' },
   { label: '级别' },
   { label: '类型', className: 'col-type' },
   { label: '比赛', className: 'col-match' },
@@ -157,15 +158,16 @@ function numberOr(value, fallback) {
   return Number.isFinite(number) ? number : fallback;
 }
 
-/** 当日已确认送达（进明细）的条数。 */
-function dayConfirmedTotal(day) {
-  return numberOr(day && day.push_total, 0);
+/** 当日推送总条数（全部入队推送都在明细里）。 */
+function dayArchivedTotal(day) {
+  const pushTotal = numberOr(day && day.push_total, 0);
+  return Math.max(numberOr(day && day.archived_total, pushTotal), pushTotal, 0);
 }
 
-/** 当日入队推送总条数（含未确认送达）；旧数据缺字段时退化为确认数。 */
-function dayArchivedTotal(day) {
-  const confirmed = dayConfirmedTotal(day);
-  return Math.max(numberOr(day && day.archived_total, confirmed), confirmed);
+/** 当日已确认送达（桌面端回了回执）的条数；旧数据缺字段时按全部已确认处理。 */
+function dayConfirmedTotal(day) {
+  const total = dayArchivedTotal(day);
+  return Math.min(Math.max(numberOr(day && day.confirmed_total, total), 0), total);
 }
 
 function dayUnconfirmedTotal(day) {
@@ -176,6 +178,7 @@ function summarizeIndexDays(days) {
   const summary = {
     push_total: 0,
     archived_total: 0,
+    confirmed_total: 0,
     formal: 0,
     soft: 0,
     settled: 0,
@@ -189,14 +192,14 @@ function summarizeIndexDays(days) {
     for (const key of ['formal', 'soft', 'settled', 'hit', 'miss', 'pending', 'review', 'abnormal']) {
       summary[key] += numberOr(day[key], 0);
     }
-    summary.push_total += dayConfirmedTotal(day);
+    summary.push_total += numberOr(day && day.push_total, 0);
     summary.archived_total += dayArchivedTotal(day);
+    summary.confirmed_total += dayConfirmedTotal(day);
   }
   const denominator = summary.hit + summary.miss;
   return {
     ...summary,
-    confirmed_total: summary.push_total,
-    unconfirmed_total: Math.max(summary.archived_total - summary.push_total, 0),
+    unconfirmed_total: Math.max(summary.archived_total - summary.confirmed_total, 0),
     hit_rate: denominator ? Math.round((summary.hit / denominator) * 10000) / 10000 : null,
     hit_rate_denominator: denominator,
   };
@@ -242,21 +245,21 @@ function renderStats() {
     String(summary.hit),
     summary.hit_rate_denominator ? `${(summary.hit_rate * 100).toFixed(1)}%` : '—',
     String(summary.pending),
-    `已确认送达 ${summary.push_total} 条`
+    `已确认送达 ${summary.confirmed_total} 条`
   );
 
-  const totalPush = state.days.reduce((sum, day) => sum + dayConfirmedTotal(day), 0);
+  const totalPush = state.days.reduce((sum, day) => sum + dayArchivedTotal(day), 0);
   const totalArchived = indexSummary.archived_total;
 
   if (useIndexTotals) {
-    let note = `共 ${state.days.length} 天 · ${totalArchived} 条推送 · 已确认送达 ${indexSummary.push_total} 条`;
+    let note = `共 ${state.days.length} 天 · ${totalArchived} 条推送 · 已确认送达 ${indexSummary.confirmed_total} 条`;
     note += state.loaded.size === 0 ? ' · 正在加载最新日期明细…' : ` · 已加载 ${state.loaded.size} 天明细`;
     elements.loadedNote.textContent = note;
     return;
   }
 
-  let note = `已加载 ${state.loaded.size} / ${state.days.length} 天 · 已确认 ${loadedRecords.length} / ${totalPush} 条记录`;
-  if (indexSummary.unconfirmed_total > 0) note += ` · 待确认送达 ${indexSummary.unconfirmed_total} 条`;
+  let note = `已加载 ${state.loaded.size} / ${state.days.length} 天 · ${loadedRecords.length} / ${totalPush} 条记录`;
+  if (indexSummary.unconfirmed_total > 0) note += ` · 其中 ${indexSummary.unconfirmed_total} 条未回执`;
   if (filterActive) note += ` · 当前匹配 ${filteredRecords.length} 条`;
   if (state.bulkLoading) note += ' · 正在加载其余日期…';
   elements.loadedNote.textContent = note;
@@ -301,7 +304,7 @@ function buildArchive() {
           ${unconfirmed > 0 ? `<span class="day-metric">已确认送达 <b>${pushTotal}</b></span>` : ''}
           <span class="day-metric"><i class="dot dot-formal" aria-hidden="true"></i>强提醒 <b>${formal}</b></span>
           <span class="day-metric"><i class="dot dot-soft" aria-hidden="true"></i>软提醒 <b>${soft}</b></span>
-          <span class="day-metric">已完场 <b>${settled}</b>/${pushTotal}</span>
+          <span class="day-metric">已完场 <b>${settled}</b>/${archivedTotal}</span>
         </span>
         <span class="chevron" aria-hidden="true"></span>
       </button>
@@ -388,10 +391,7 @@ function renderArchive() {
 
     const rows = records.filter(recordMatches);
     if (rows.length === 0) {
-      const note = filterActive ? '' : unconfirmedNoteHTML(day);
-      entry.body.innerHTML = note
-        ? `${note}<div class="day-empty">该日推送都还没收到客户端回执，暂无明细</div>`
-        : '<div class="day-empty">当前筛选条件下没有记录</div>';
+      entry.body.innerHTML = '<div class="day-empty">当前筛选条件下没有记录</div>';
       continue;
     }
 
@@ -408,7 +408,7 @@ function renderArchive() {
 function unconfirmedNoteHTML(day) {
   const unconfirmed = dayUnconfirmedTotal(day);
   if (unconfirmed === 0) return '';
-  return `<p class="day-unconfirmed">当日另有 ${unconfirmed} 条推送未收到客户端回执，未列入下方明细，也不计入进球率。</p>`;
+  return `<p class="day-unconfirmed">当日 ${unconfirmed} 条推送未收到桌面端回执（送达列标为“待回执”），仍按推送记录列出。</p>`;
 }
 
 function tableHTML(day, records) {
@@ -438,6 +438,7 @@ function rowHTML(record) {
     <tr>
       <td class="result-cell">${resultCellHTML(vm)}</td>
       <td class="col-time">${escapeHtml(vm.pushTime)}</td>
+      <td class="col-delivery"><span class="delivery-tag delivery-${escapeHtml(vm.deliveryKey)}">${escapeHtml(vm.delivery)}</span></td>
       <td><span class="level-badge level-${escapeHtml(vm.levelKey)}">${escapeHtml(vm.level)}</span></td>
       <td><span class="market-type">${escapeHtml(vm.type)}</span></td>
       <td class="col-match">${escapeHtml(vm.match)}</td>

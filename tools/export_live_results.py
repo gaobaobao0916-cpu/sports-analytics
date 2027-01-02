@@ -343,8 +343,8 @@ def main(argv=None):
     delivered, archives, halftime = load(Path(args.db))
     since = args.since or "0000-00-00"
 
-    # 统计口径：每条归档都建记录，但只有「后端入队 + 客户端回执」齐全的才算确认送达明细。
-    # 未确认送达的只用来算 archived_total，不进明细、不进上游核验、不进进球率分母。
+    # 统计口径：每条归档都建记录并进入明细，未确认送达的用 send_status 标注，
+    # 但一样查上游终场、一样参与进球判定，不再因为桌面端没回执就从页面消失。
     all_records = []
     for row in archives:
         record = build_record(row, halftime)
@@ -369,16 +369,8 @@ def main(argv=None):
             earliest.setdefault(record["match_id"], record)
         return list(earliest.values()), len(items) - len(earliest)
 
-    records, under_excluded_total, cup_excluded_total = in_scope(
-        in_since([r for r in all_records if r["send_status"] == "DELIVERED"]))
+    records, under_excluded_total, cup_excluded_total = in_scope(in_since(all_records))
     records, duplicate_excluded = earliest_by_match(records)
-
-    # 未确认送达：同一场比赛若已有确认记录，就不再重复计数。
-    queued_only, queued_under_total, queued_cup_total = in_scope(
-        in_since([r for r in all_records if r["send_status"] == "QUEUED_ONLY"]))
-    confirmed_matches = {r["match_id"] for r in records}
-    queued_only = [r for r in queued_only if r["match_id"] not in confirmed_matches]
-    queued_only, queued_duplicate = earliest_by_match(queued_only)
 
     out = Path(args.out)
     cache_path = out / "upstream_finals.json"
@@ -409,22 +401,18 @@ def main(argv=None):
     by_day = {}
     for record in records:
         by_day.setdefault(_local(record["push_sent_at_utc"]).date().isoformat(), []).append(record)
-    queued_by_day = {}
-    for record in queued_only:
-        queued_by_day.setdefault(_local(record["push_sent_at_utc"]).date().isoformat(), []).append(record)
     if args.date:
         by_day = {k: v for k, v in by_day.items() if k == args.date}
-        queued_by_day = {k: v for k, v in queued_by_day.items() if k == args.date}
 
     written, summaries = [], []
     now = datetime.now(timezone.utc).isoformat()
-    for date in sorted(set(by_day) | set(queued_by_day), reverse=True):
-        day_records = sorted(by_day.get(date, []), key=lambda r: r["push_sent_at_utc"], reverse=True)
-        day_queued = queued_by_day.get(date, [])
+    for date in sorted(by_day, reverse=True):
+        day_records = sorted(by_day[date], key=lambda r: r["push_sent_at_utc"], reverse=True)
+        confirmed = sum(1 for r in day_records if r["send_status"] == "DELIVERED")
         summary = summarize(day_records)
-        summary["confirmed_total"] = len(day_records)
-        summary["unconfirmed_total"] = len(day_queued)
-        summary["archived_total"] = len(day_records) + len(day_queued)
+        summary["confirmed_total"] = confirmed
+        summary["unconfirmed_total"] = len(day_records) - confirmed
+        summary["archived_total"] = len(day_records)
         payload = {"schema_version": DAY_SCHEMA, "date": date, "timezone": TZ_NAME,
                    "generated_at_utc": now, "summary": summary, "records": day_records}
         if args.dry_run:
@@ -434,7 +422,7 @@ def main(argv=None):
         if changed:
             written.append(f"days/{date}.json")
         summaries.append({"date": date, "file": f"days/{date}.json", **{k: summary[k] for k in (
-            "push_total", "archived_total", "unconfirmed_total",
+            "push_total", "archived_total", "confirmed_total", "unconfirmed_total",
             "formal", "soft", "settled", "hit", "miss", "pending", "review", "abnormal")}})
 
     index = {"schema_version": INDEX_SCHEMA, "timezone": TZ_NAME, "generated_at_utc": now,
@@ -452,18 +440,14 @@ def main(argv=None):
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "db": args.db, "out": str(out), "date_filter": args.date, "since": args.since,
         "archived_total": len(archives),
-        "delivered_total": len(records),
+        "records_total": len(records),
+        "confirmed_total": sum(1 for r in records if r["send_status"] == "DELIVERED"),
         "under_excluded_total": under_excluded_total,
-        "queued_under_excluded_total": queued_under_total,
         "cup_excluded_total": cup_excluded_total,
-        "queued_cup_excluded_total": queued_cup_total,
         "duplicate_excluded_total": duplicate_excluded,
-        "queued_duplicate_excluded_total": queued_duplicate,
-        "queued_only_total": len(queued_only),
         "unconfirmed_total": len(unconfirmed),
         "unconfirmed_archive_ids": unconfirmed,
         "days": {d: len(v) for d, v in sorted(by_day.items())},
-        "queued_days": {d: len(v) for d, v in sorted(queued_by_day.items())},
         "files_written": written,
         "settled_total": upstream_hits,
         "result_status": {k: sum(1 for r in records if r["goal_result_status"] == k.upper())

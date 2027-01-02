@@ -195,6 +195,14 @@ function displayRecordClass(record) {
   return MISSING;
 }
 
+/** 送达状态：桌面端回了回执才算已确认，其余是只入队、没回执。 */
+function displayDelivery(record) {
+  if (record && record.send_status === 'QUEUED_ONLY') {
+    return { delivery: '待回执', deliveryKey: 'pending' };
+  }
+  return { delivery: '已确认', deliveryKey: 'confirmed' };
+}
+
 export function rowViewModel(record) {
   const source = record && typeof record === 'object' ? record : {};
   const status = classifyRecord(source);
@@ -215,11 +223,14 @@ export function rowViewModel(record) {
 
   const halfTimeScore = displayScore(source.half_time_home_score, source.half_time_away_score);
   const modelScore = isFiniteNumber(source.model_score) ? source.model_score.toFixed(1) : MISSING;
+  const delivery = displayDelivery(source);
 
   return {
     pushTime,
     pushDate,
     pushClock,
+    delivery: delivery.delivery,
+    deliveryKey: delivery.deliveryKey,
     level: level.level,
     levelKey: level.levelKey,
     type: displayMarketType(source),
@@ -280,6 +291,7 @@ export function summarize(records, totals) {
   const list = dedupeByPushId(records);
   let formal = 0;
   let soft = 0;
+  let confirmed = 0;
   let hit = 0;
   let miss = 0;
   let pending = 0;
@@ -289,6 +301,10 @@ export function summarize(records, totals) {
   for (const record of list) {
     if (record && record.alert_level === 'formal') formal += 1;
     if (record && record.alert_level === 'soft') soft += 1;
+    // 缺 send_status 的历史记录按已确认送达处理。
+    if (!record || record.send_status === undefined || record.send_status === 'DELIVERED') {
+      confirmed += 1;
+    }
     const status = classifyRecord(record);
     if (status === 'HIT') hit += 1;
     else if (status === 'MISS') miss += 1;
@@ -303,9 +319,9 @@ export function summarize(records, totals) {
     : list.length;
   return {
     push_total: list.length,
-    confirmed_total: list.length,
+    confirmed_total: confirmed,
     archived_total: archived,
-    unconfirmed_total: archived - list.length,
+    unconfirmed_total: Math.max(archived - confirmed, 0),
     formal,
     soft,
     settled: denominator,

@@ -404,6 +404,32 @@ test('T16 没有入队总数时退化为明细条数，且入队数小于明细�
   assert.equal(inconsistent.unconfirmed_total, 0);
 });
 
+test('T17 未回执推送照样进明细，送达列标待回执且不伪造结果', () => {
+  const queued = makeRecord({
+    push_id: 'queued-only',
+    send_status: 'QUEUED_ONLY',
+    match_status: null,
+    final_home_score: null,
+    final_away_score: null,
+    full_time_goals: null,
+    goals_after_push: null,
+    goal_result_status: 'PENDING',
+  });
+
+  const view = rowViewModel(queued);
+  assert.equal(view.delivery, '待回执');
+  assert.equal(view.deliveryKey, 'pending');
+  assert.equal(view.status, 'PENDING');
+  assert.equal(view.finalScore, '待完场');
+  assert.equal(rowViewModel(makeRecord({ push_id: 'delivered' })).delivery, '已确认');
+
+  const summary = summarize([queued, makeRecord({ push_id: 'delivered-2' })]);
+  assert.equal(summary.push_total, 2);
+  assert.equal(summary.confirmed_total, 1);
+  assert.equal(summary.unconfirmed_total, 1);
+  assert.equal(summary.hit_rate_denominator, 1);
+});
+
 test('搜索按比赛、联赛、北京日期匹配', () => {
   const record = makeRecord();
   assert.equal(matchesQuery(record, ''), true);
