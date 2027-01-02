@@ -75,13 +75,16 @@
         <section class="section" aria-labelledby="scopeTitle">
             <div class="section-heading">
                 <h2 id="scopeTitle">统计口径说明</h2>
-                <p class="section-note">页面数字按下列规则统计，少于实际推送条数属正常</p>
+                <p class="section-note">页面数字按下列规则统计，“推送总次数”与“已确认送达”分开算</p>
             </div>
             <ul class="scope-list">
+                <li><strong>推送总次数</strong>：后端已入队推送的全部条数，包含桌面端还没回执的推送。</li>
+                <li><strong>已确认送达</strong>：桌面端回了回执的条数，只有这部分进入当日明细表，也才参与命中率计算。</li>
+                <li><strong>未回执的推送</strong>：仍计入推送总次数，但不进明细、不进命中率；展开当日会提示“另有 N 条未收到回执”。</li>
                 <li><strong>杯赛范围</strong>：仅统计世界杯、德国杯、亚洲杯、欧洲杯；其他杯赛（如日本天皇杯 JE Cup、波兰杯 POL Cup）的推送不计入。</li>
                 <li><strong>同场去重</strong>：同一场比赛多次提醒只保留最早一条，其余按重复不计入。</li>
                 <li><strong>小球不计</strong>：小球（UNDER）提醒不纳入统计。</li>
-                <li><strong>实例</strong>：2026-12-09 实际推送 7 次（5 次大球、2 次上半场小球）。5 次大球去重后为 4 场，其中 3 场属非白名单杯赛被剔除，故页面仅显示 1 条。</li>
+                <li><strong>实例</strong>：2027-01-01 推送 5 条、确认送达 1 条；2027-01-02 推送 6 条、确认送达 1 条，两天合计 11 条推送，都能在页面看到。</li>
             </ul>
         </section>
 
